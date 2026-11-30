@@ -1,0 +1,21 @@
+{
+  "name": "정윤님 비서실",
+  "short_name": "깡이 비서실",
+  "description": "암호화된 정윤님 비서실 오피스 맵",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF5EE",
+  "theme_color": "#FAF5EE",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
