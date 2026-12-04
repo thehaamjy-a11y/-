@@ -1,0 +1,27 @@
+{
+  "name": "반지네 가계부",
+  "short_name": "가계부",
+  "description": "반지와 냥이가 함께 모으는 우리 집 살림 기록",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/-/ledger/",
+  "scope": "/-/ledger/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF7EE",
+  "theme_color": "#FFF3E6",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
