@@ -1040,7 +1040,6 @@ function onSave(){
     renderAll();
     toast(won(amount) + " 저장했어요");
   }
-  el.amount.focus();
 }
 el.saveBtn.addEventListener("click", onSave);
 el.amount.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); el.memo.focus(); } });
