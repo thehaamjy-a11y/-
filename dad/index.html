@@ -394,9 +394,9 @@ details.help .body li{margin:5px 0}
       <div class="field">
         <div class="flabel">어떻게 내셨어요?</div>
         <div class="seg" id="methodSeg" role="group" aria-label="결제수단">
-          <button type="button" data-m="card" class="on">카드</button>
-          <button type="button" data-m="cash">현금</button>
-          <button type="button" data-m="transfer">이체</button>
+          <button type="button" data-m="card" class="on" aria-pressed="true">카드</button>
+          <button type="button" data-m="cash" aria-pressed="false">현금</button>
+          <button type="button" data-m="transfer" aria-pressed="false">이체</button>
         </div>
       </div>
 
@@ -511,7 +511,7 @@ details.help .body li{margin:5px 0}
         <button id="importBtn">백업 파일 불러오기 <small>저장해 둔 파일로 되돌려요</small></button>
         <button id="copyBtn">이번 달 내역 글자로 복사하기 <small>메모장·카톡에 붙여넣을 수 있어요</small></button>
       </div>
-      <input type="file" id="importFile" class="file-hidden" accept=".json,application/json">
+      <input type="file" id="importFile" class="file-hidden" accept=".json,application/json" tabindex="-1" aria-hidden="true">
       <div class="statbox" id="statBox" style="margin-top:14px">기록을 세는 중…</div>
     </div>
 
@@ -755,13 +755,15 @@ function renderSummary(){
 /* ================= 쓰기 화면 ================= */
 function renderChips(){
   el.chips.innerHTML = CHIPS.map(function(c){
-    return '<button type="button" class="chip" data-chip="'+esc(c)+'">'+esc(c)+'</button>';
+    return '<button type="button" class="chip" data-chip="'+esc(c)+'" aria-pressed="false">'+esc(c)+'</button>';
   }).join("");
 }
 function syncChips(){
   var v = (el.memo.value||"").trim();
   Array.prototype.forEach.call(el.chips.querySelectorAll(".chip"), function(b){
-    b.classList.toggle("on", b.getAttribute("data-chip")===v);
+    var on = b.getAttribute("data-chip")===v;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on?"true":"false");
   });
 }
 function renderWrite(){
@@ -969,16 +971,15 @@ el.dateInput.addEventListener("change", function(){
 /* ================= 결제수단 ================= */
 Array.prototype.forEach.call(el.methodSeg.querySelectorAll("button"), function(b){
   b.addEventListener("click", function(){
-    activeMethod = b.getAttribute("data-m");
-    Array.prototype.forEach.call(el.methodSeg.querySelectorAll("button"), function(x){
-      x.classList.toggle("on", x===b);
-    });
+    setMethod(b.getAttribute("data-m"));
   });
 });
 function setMethod(m){
   activeMethod = m;
   Array.prototype.forEach.call(el.methodSeg.querySelectorAll("button"), function(x){
-    x.classList.toggle("on", x.getAttribute("data-m")===m);
+    var on = x.getAttribute("data-m")===m;
+    x.classList.toggle("on", on);
+    x.setAttribute("aria-pressed", on?"true":"false");
   });
 }
 
@@ -1114,6 +1115,8 @@ el.fxList.addEventListener("click", function(ev){
     renderFixed();
     var n = document.getElementById("fxEditName");
     if(n){ n.focus(); n.select(); }
+    var form = el.fxList.querySelector(".fxform");
+    if(form) form.scrollIntoView({behavior:"smooth", block:"center"});
   }else if(act==="fx-cancel"){
     editingFxId = null;
     renderFixed();
@@ -1147,6 +1150,7 @@ el.fxAddBtn.addEventListener("click", function(){
   editingFxId = null;
   renderFixed();
   el.fxNewName.focus();
+  el.fxAddForm.scrollIntoView({behavior:"smooth", block:"center"});
 });
 el.fxAddCancel.addEventListener("click", function(){
   showAddFx = false;
